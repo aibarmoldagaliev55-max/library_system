@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Пайдаланушы профилі</h2>
+<div style="background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+    <p><strong>Толық аты-жөні:</strong> {{ user['full_name'] }}</p>
+    <p><strong>Жүйедегі логині:</strong> {{ user['username'] }}</p>
+    <p><strong>Сіздің рөліңіз:</strong> {{ user['role'] }}</p>
+</div>
+{% endblock %}

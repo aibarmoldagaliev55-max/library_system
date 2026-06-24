@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Менеджер Басқару Панелі</h2>
+<h3>Жаңа кітап қосу (CRUD - Create)</h3>
+<form method="POST" style="background:#fff; padding:20px; border-radius:8px; margin-bottom:20px;">
+    <input type="text" name="title" placeholder="Кітап атауы" required style="padding:8px; margin-right:10px;">
+    <input type="text" name="author" placeholder="Авторы" required style="padding:8px; margin-right:10px;">
+    <input type="text" name="isbn" placeholder="ISBN" required style="padding:8px; margin-right:10px;">
+    <input type="number" name="copies" placeholder="Саны" required style="padding:8px; width:70px; margin-right:10px;">
+    <button type="submit" class="btn">Қосу</button>
+</form>
+
+<h3>Кітаптар базасы</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Атауы</th>
+            <th>Авторы</th>
+            <th>ISBN</th>
+            <th>Саны</th>
+            <th>Әрекет</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for b in books %}
+        <tr>
+            <td>{{ b.title }}</td>
+            <td>{{ b.author }}</td>
+            <td>{{ b.isbn }}</td>
+            <td>{{ b.available_copies }}</td>
+            <td><a href="/manager/delete_book/{{ b.id }}" class="btn" style="background-color:#e74c3c;">Жою</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h3>Студенттерден түскен тапсырыстар</h3>
+<ul>
+    {% for o in orders %}
+    <li>Студент: <strong>{{ o.full_name }}</strong> кітапқа тапсырыс берді: "{{ o.title }}" — Статус: <b>{{ o.status }}</b></li>
+    {% endfor %}
+</ul>
+{% endblock %}

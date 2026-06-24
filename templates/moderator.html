@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Модератор Панелі</h2>
+<h3>Пайдаланушылардың пікірлерін тексеру</h3>
+<ul>
+    {% for r in reviews %}
+    <li style="background:white; padding:15px; margin-bottom:10px; border-left: 5px solid #3498db;">
+        <p><strong>Студент:</strong> {{ r.student_name }}</p>
+        <p><strong>Пікір:</strong> {{ r.review_text }}</p>
+        <p><strong>Күйі:</strong> {{ r.status }}</p>
+        {% if r.status == 'Тексерілуде' %}
+            <a href="/moderator/approve/{{ r.id }}" class="btn" style="background-color:#2ecc71;">Жариялауға рұқсат беру</a>
+        {% endif %}
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}

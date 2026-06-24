@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <title>Университет Кітапханасы</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <nav>
+            <span class="logo">📚 UniLibrary</span>
+            <div class="menu">
+                {% if session.get('user') %}
+                    <span style="margin-right: 15px;">Парасатты: {{ session['user']['full_name'] }} ({{ session['user']['role'] }})</span>
+                    <a href="/profile">Профиль</a>
+                    <a href="/logout">Шығу</a>
+                {% else %}
+                    <a href="/login">Кіру</a>
+                    <a href="/register">Тіркелу</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+    <main class="container">
+        {% block content %} {% endblock %}
+    </main>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

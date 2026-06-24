@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Қызметкердің жұмыс орны</h2>
+<h3>Маған бекітілген тапсырмалар тізімі</h3>
+<table style="background:white;">
+    <thead>
+        <tr>
+            <th>Тапсырма ID</th>
+            <th>Сипаттамасы</th>
+            <th>Күйі</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for t in tasks %}
+        <tr>
+            <td>{{ t.id }}</td>
+            <td>{{ t.task_desc }}</td>
+            <td><span style="color:orange; font-weight:bold;">{{ t.status }}</span></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

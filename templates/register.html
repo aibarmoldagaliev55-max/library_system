@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="max-width: 400px; margin: 0 auto; padding: 20px; border: 1px solid #ccc; border-radius: 8px; background: white;">
+    <h2>Жүйеге тіркелу</h2>
+    <form method="POST">
+        <label>Толық аты-жөніңіз:</label>
+        <input type="text" name="full_name" required style="width:100%; padding:8px; margin: 8px 0;"><br>
+        <label>Жаңа логин:</label>
+        <input type="text" name="username" required style="width:100%; padding:8px; margin: 8px 0;"><br>
+        <label>Құпия сөз:</label>
+        <input type="password" name="password" required style="width:100%; padding:8px; margin: 8px 0;"><br>
+        <label>Жүйедегі рөліңіз:</label>
+        <select name="role" style="width:100%; padding:8px; margin: 8px 0;">
+            <option value="Student">Студент / Клиент</option>
+            <option value="Employee">Қызметкер</option>
+            <option value="Moderator">Модератор</option>
+            <option value="Manager">Менеджер</option>
+            <option value="Admin">Әкімші (Admin)</option>
+        </select><br>
+        <button type="submit" class="btn" style="width:100%;">Тіркелу</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Студенттің жеке кабинеті (Клиент)</h2>
+
+<div style="margin:20px 0; background:#fff; padding:15px; border-radius:8px;">
+    <h3>Кітаптарды жылдам іздеу (JavaScript API Requests)</h3>
+    <input type="text" id="searchInput" placeholder="Іздеуге кітап атын жазыңыз..." style="padding:10px; width:300px; margin-right:10px;">
+    <button onclick="searchBooks()" class="btn">Іздеу</button>
+</div>
+
+<h3>Қолжетімді кітаптар каталогы</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Атауы</th>
+            <th>Авторы</th>
+            <th>ISBN</th>
+            <th>Әрекет</th>
+        </tr>
+    </thead>
+    <tbody id="booksTableBody">
+        {% for b in books %}
+        <tr>
+            <td>{{ b.title }}</td>
+            <td>{{ b.author }}</td>
+            <td>{{ b.isbn }}</td>
+            <td><a href="/student/order/{{ b.id }}" class="btn">Брондауға өтінім беру</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h3 style="margin-top:30px;">Менің өтінімдерім мен тапсырыстарым</h3>
+<ul>
+    {% for o in my_orders %}
+    <li>«{{ o.title }}» кітабына өтінім — <strong>{{ o.status }}</strong></li>
+    {% endfor %}
+</ul>
+{% endblock %}

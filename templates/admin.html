@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Әкімші (Admin) Басқару Панелі</h2>
+<h3>Жүйедегі барлық пайдаланушылар тізімі</h3>
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Аты-жөні</th>
+            <th>Логин</th>
+            <th>Рөлі</th>
+            <th>Әрекет</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for u in users %}
+        <tr>
+            <td>{{ u.id }}</td>
+            <td>{{ u.full_name }}</td>
+            <td>{{ u.username }}</td>
+            <td>{{ u.role }}</td>
+            <td><a href="/admin/delete_user/{{ u.id }}" class="btn" style="background-color:#e74c3c;">Өшіру</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
